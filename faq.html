@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf7f0">
+<title>问答 · 玖莉安的小站</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script src="assets/site.js" defer></script>
+<script src="assets/guard.js" defer></script>
+</head>
+<body class="jl-content-page">
+  <div class="jl-progress" id="jl-progress" aria-hidden="true"></div>
+  <!-- shared:nav -->
+  <nav class="jl-nav" id="jl-nav" aria-label="站内导航">
+   <span class="jl-nav-brand">玖莉安</span>
+   <a href="index.html">首页</a>
+   <a href="about.html">关于我</a>
+   <a href="roadmap.html">路线图</a>
+   <a href="games.html">游戏</a>
+   <a href="faq.html" aria-current="page">问答</a>
+  </nav>
+  <!-- /shared:nav -->
+ <main id="app" class="jl-page">
+  <!-- 背景：暖白底 + 柔光 + 彩色粒子 -->
+  <div class="jl-bg" aria-hidden="true">
+   <div class="jl-orb jl-orb-a"></div>
+   <div class="jl-orb jl-orb-b"></div>
+   <div class="jl-orb jl-orb-c"></div>
+   <div class="jl-orb jl-orb-d"></div>
+   <div class="jl-grid"></div>
+   <div class="jl-stage">
+    <div class="jl-ribbon jl-ribbon-1"></div>
+    <div class="jl-ribbon jl-ribbon-2"></div>
+    <div class="jl-blob jl-blob-1"></div>
+    <div class="jl-blob jl-blob-2"></div>
+    <div class="jl-blob jl-blob-3"></div>
+    <div class="jl-blob jl-blob-4"></div>
+    <div class="jl-blob jl-blob-5"></div>
+   </div>
+   <canvas id="jl-particles"></canvas>
+   <div class="jl-topline"></div>
+  </div>
+
+  <section class="jl-section" id="faq">
+   <div class="jl-section-head jl-reveal">
+    <p class="jl-section-kicker">FAQ</p>
+    <h1 class="jl-section-title">你可能想问</h1>
+    <p class="jl-section-desc">几个被问得比较多的问题，先写在这里，省得来回发消息。</p>
+   </div>
+   <div class="jl-faq jl-reveal">
+    <details open>
+     <summary>网站什么时候正式上线？</summary>
+     <p>没有定死的日期。我按"做完一个放一个"的节奏来，所以这个页面会一直跟着更新，功能列表在<a href="roadmap.html">路线图</a>里能看到。</p>
+    </details>
+    <details>
+     <summary>用这些工具要收费吗？会有广告吗？</summary>
+     <p>全部免费，也不会放广告和弹窗。只是学生做的小站，能跑起来就已经很开心了。</p>
+    </details>
+    <details>
+     <summary>可以点菜让我做某个功能吗？</summary>
+     <p>可以，而且我很想听。给我发封邮件说一声就行——「关于我」页面的<a href="about.html#contact">联系我</a>卡片点一下就能复制邮箱，能做到的我会排进路线图，做不到的也会告诉你为什么。</p>
+    </details>
+    <details>
+     <summary>视频解析会不会支持需要登录的内容？</summary>
+     <p>不会。只做公开、自己有权保存的内容，需要登录、加密或付费的都不支持，这条是底线。</p>
+    </details>
+   </div>
+  </section>
+ </main>
+  <!-- shared:footer -->
+  <footer class="jl-footer jl-reveal">玖莉安的小站 · 即将上线 · 敬请期待</footer>
+  <!-- /shared:footer -->
+  <button class="jl-top" id="jl-top" type="button" aria-label="回到顶部">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+   </svg>
+  </button>
+
+<!-- ====== 反爬虫蜜罐：真人看不到也不会填，脚本自动填表即被识别 ====== -->
+<div id="jl-hp-wrap" aria-hidden="true" tabindex="-1">
+  <form id="jl-hp-form" autocomplete="off" tabindex="-1">
+    <label>Leave this field empty<input type="text" id="jl-hp-name" name="username" tabindex="-1" autocomplete="off"></label>
+    <label><input type="text" id="jl-hp-url" name="website" tabindex="-1" autocomplete="off"></label>
+    <label><input type="checkbox" id="jl-hp-chk" name="agree" tabindex="-1"></label>
+    <input type="hidden" id="jl-hp-ts" name="ts" value="">
+    <button type="submit" id="jl-hp-submit" tabindex="-1">submit</button>
+  </form>
+</div>
+</body>
+</html>

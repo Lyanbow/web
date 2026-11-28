@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf7f0">
+<title>关于我 · 玖莉安的小站</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script src="assets/site.js" defer></script>
+<script src="assets/guard.js" defer></script>
+</head>
+<body class="jl-content-page">
+  <div class="jl-progress" id="jl-progress" aria-hidden="true"></div>
+  <!-- shared:nav -->
+  <nav class="jl-nav" id="jl-nav" aria-label="站内导航">
+   <span class="jl-nav-brand">玖莉安</span>
+   <a href="index.html">首页</a>
+   <a href="about.html" aria-current="page">关于我</a>
+   <a href="roadmap.html">路线图</a>
+   <a href="games.html">游戏</a>
+   <a href="faq.html">问答</a>
+  </nav>
+  <!-- /shared:nav -->
+ <main id="app" class="jl-page">
+  <!-- 背景：暖白底 + 柔光 + 彩色粒子 -->
+  <div class="jl-bg" aria-hidden="true">
+   <div class="jl-orb jl-orb-a"></div>
+   <div class="jl-orb jl-orb-b"></div>
+   <div class="jl-orb jl-orb-c"></div>
+   <div class="jl-orb jl-orb-d"></div>
+   <div class="jl-grid"></div>
+   <div class="jl-stage">
+    <div class="jl-ribbon jl-ribbon-1"></div>
+    <div class="jl-ribbon jl-ribbon-2"></div>
+    <div class="jl-blob jl-blob-1"></div>
+    <div class="jl-blob jl-blob-2"></div>
+    <div class="jl-blob jl-blob-3"></div>
+    <div class="jl-blob jl-blob-4"></div>
+    <div class="jl-blob jl-blob-5"></div>
+   </div>
+   <canvas id="jl-particles"></canvas>
+   <div class="jl-topline"></div>
+  </div>
+
+  <section class="jl-cards-wrap" id="more">
+   <div class="jl-cards-head jl-reveal">
+    <p class="jl-cards-kicker">COMING SOON</p>
+    <h1 class="jl-cards-title">这里正在慢慢长大</h1>
+   </div>
+
+   <div class="jl-cards">
+
+    <article class="jl-card jl-card--me jl-reveal" tabindex="0">
+     <span class="jl-card-accent"></span>
+     <span class="jl-card-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#00a0c4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/>
+      </svg>
+     </span>
+     <p class="jl-card-kicker">ABOUT ME</p>
+     <h2 class="jl-card-title">关于我 · <span class="jl-card-name">玖莉安</span></h2>
+     <p class="jl-card-text">
+      嗨，我是玖莉安。初三学生，二次元，平时看番、听歌、画画。
+      最近在死磕 Python，想把脑子里那些乱七八糟的点子一个一个做成真东西。
+     </p>
+     <div class="jl-chips">
+      <span class="jl-chip">初三学生</span>
+      <span class="jl-chip">二次元</span>
+      <span class="jl-chip">Python 学习中</span>
+     </div>
+    </article>
+
+    <article class="jl-card jl-card--soon jl-reveal" tabindex="0">
+     <span class="jl-card-accent"></span>
+     <span class="jl-card-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#7c4dff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M5 16c0-6 3.5-11 9-12 1.5 5.5-1 11-7 13"/>
+       <path d="M5 16l-2 5 5-2"/>
+       <circle cx="14.5" cy="8.5" r="1.6"/>
+      </svg>
+     </span>
+     <p class="jl-card-kicker">COMING SOON</p>
+     <h2 class="jl-card-title">这个网站将会推出</h2>
+     <ul class="jl-card-list">
+      <li><b>视频解析下载</b>把网上看到的视频链接贴进来，就能把视频下载到本地保存。</li>
+      <li><b>小游戏项目</b>自己写的一些小游戏，做完一个就放上来一个，可以直接在网页里玩。</li>
+      <li><b>零散小工具</b>学习 Python 过程中写的小东西，觉得有用就整理出来给大家用。</li>
+     </ul>
+    </article>
+
+    <article class="jl-card jl-card--mail jl-reveal" id="contact" tabindex="0">
+     <span class="jl-card-accent"></span>
+     <span class="jl-card-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ff7ab8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+       <rect x="2.5" y="4.5" width="19" height="15" rx="3"/>
+       <path d="M3.5 7l7.3 5.4a2 2 0 0 0 2.4 0L20.5 7"/>
+      </svg>
+     </span>
+     <p class="jl-card-kicker">CONTACT</p>
+     <h2 class="jl-card-title">联系我</h2>
+     <p class="jl-card-text">
+      有想做的功能、想提的建议，或者只是想来打个招呼，都可以给我发邮件，看到都会回。
+     </p>
+     <button class="jl-mail" id="jl-mail" type="button" aria-label="复制邮箱地址">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+       <rect x="9" y="9" width="12" height="12" rx="2.5"/>
+       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      <span id="jl-mail-text" data-mail="==QbvNmLr92bsRXdPBUZulmbu4mbhlGT"></span>
+     </button>
+     <p class="jl-mail-hint" id="jl-mail-hint">点一下邮箱，自动复制到剪贴板</p>
+    </article>
+
+   </div>
+  </section>
+
+  <!-- 现在状态条：实时时间 + 问候 -->
+  <section class="jl-section jl-status" aria-label="当前状态">
+   <div class="jl-now jl-glass jl-reveal">
+    <div class="jl-now-clock">
+     <span class="jl-now-time" id="jl-clock">--:--:--</span>
+     <span class="jl-now-date" id="jl-date">正在读取时间</span>
+    </div>
+    <span class="jl-now-line" aria-hidden="true"></span>
+    <p class="jl-now-greet" id="jl-greet"><b>你好呀</b>，欢迎来到玖莉安的小站</p>
+   </div>
+  </section>
+ </main>
+  <!-- shared:footer -->
+  <footer class="jl-footer jl-reveal">玖莉安的小站 · 即将上线 · 敬请期待</footer>
+  <!-- /shared:footer -->
+  <button class="jl-top" id="jl-top" type="button" aria-label="回到顶部">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+   </svg>
+  </button>
+
+<!-- ====== 反爬虫蜜罐：真人看不到也不会填，脚本自动填表即被识别 ====== -->
+<div id="jl-hp-wrap" aria-hidden="true" tabindex="-1">
+  <form id="jl-hp-form" autocomplete="off" tabindex="-1">
+    <label>Leave this field empty<input type="text" id="jl-hp-name" name="username" tabindex="-1" autocomplete="off"></label>
+    <label><input type="text" id="jl-hp-url" name="website" tabindex="-1" autocomplete="off"></label>
+    <label><input type="checkbox" id="jl-hp-chk" name="agree" tabindex="-1"></label>
+    <input type="hidden" id="jl-hp-ts" name="ts" value="">
+    <button type="submit" id="jl-hp-submit" tabindex="-1">submit</button>
+  </form>
+</div>
+</body>
+</html>

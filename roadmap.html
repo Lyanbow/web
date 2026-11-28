@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf7f0">
+<title>路线图 · 玖莉安的小站</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script src="assets/site.js" defer></script>
+<script src="assets/guard.js" defer></script>
+</head>
+<body class="jl-content-page">
+  <div class="jl-progress" id="jl-progress" aria-hidden="true"></div>
+  <!-- shared:nav -->
+  <nav class="jl-nav" id="jl-nav" aria-label="站内导航">
+   <span class="jl-nav-brand">玖莉安</span>
+   <a href="index.html">首页</a>
+   <a href="about.html">关于我</a>
+   <a href="roadmap.html" aria-current="page">路线图</a>
+   <a href="games.html">游戏</a>
+   <a href="faq.html">问答</a>
+  </nav>
+  <!-- /shared:nav -->
+ <main id="app" class="jl-page">
+  <!-- 背景：暖白底 + 柔光 + 彩色粒子 -->
+  <div class="jl-bg" aria-hidden="true">
+   <div class="jl-orb jl-orb-a"></div>
+   <div class="jl-orb jl-orb-b"></div>
+   <div class="jl-orb jl-orb-c"></div>
+   <div class="jl-orb jl-orb-d"></div>
+   <div class="jl-grid"></div>
+   <div class="jl-stage">
+    <div class="jl-ribbon jl-ribbon-1"></div>
+    <div class="jl-ribbon jl-ribbon-2"></div>
+    <div class="jl-blob jl-blob-1"></div>
+    <div class="jl-blob jl-blob-2"></div>
+    <div class="jl-blob jl-blob-3"></div>
+    <div class="jl-blob jl-blob-4"></div>
+    <div class="jl-blob jl-blob-5"></div>
+   </div>
+   <canvas id="jl-particles"></canvas>
+   <div class="jl-topline"></div>
+  </div>
+
+  <section class="jl-section" id="roadmap">
+   <div class="jl-section-head jl-reveal">
+    <p class="jl-section-kicker">ROADMAP</p>
+    <h1 class="jl-section-title">小站路线图</h1>
+    <p class="jl-section-desc">这个网站是一个一个功能堆起来的，下面就是它现在的进度条。做完一样就放上来一样，不画大饼。</p>
+   </div>
+   <div class="jl-glass jl-roadmap-panel jl-reveal">
+    <ul class="jl-timeline">
+     <li class="jl-tl-item">
+      <span class="jl-tl-dot" aria-hidden="true"></span>
+      <div class="jl-tl-head"><span class="jl-tl-title">首页与自我介绍</span><span class="jl-pill jl-pill--live">已上线</span></div>
+      <p class="jl-tl-text">首页与自我介绍都可以通过上方导航打开。以后每做完一个功能，这里就会多一行，做完一样挂一样。</p>
+     </li>
+     <li class="jl-tl-item">
+      <span class="jl-tl-dot" aria-hidden="true"></span>
+      <div class="jl-tl-head"><span class="jl-tl-title">视频解析下载</span><span class="jl-pill jl-pill--doing">进行中</span></div>
+      <p class="jl-tl-text">贴一个公开视频的链接进来，就能把视频保存到本地。现在在调解析速度和失败重试，稳定了第一时间放上来。</p>
+     </li>
+     <li class="jl-tl-item">
+      <span class="jl-tl-dot" aria-hidden="true"></span>
+      <div class="jl-tl-head"><span class="jl-tl-title">网页小游戏</span><span class="jl-pill jl-pill--plan">计划中</span></div>
+      <p class="jl-tl-text">顶部导航已预留「游戏」入口，之后做好了就会放上来。</p>
+     </li>
+     <li class="jl-tl-item">
+      <span class="jl-tl-dot" aria-hidden="true"></span>
+      <div class="jl-tl-head"><span class="jl-tl-title">Python 小工具集</span><span class="jl-pill jl-pill--plan">计划中</span></div>
+      <p class="jl-tl-text">批量改名、图片压缩、字幕拼接这类自己写作业时会用到的小东西，觉得有用就整理出来给大家用。</p>
+     </li>
+    </ul>
+   </div>
+  </section>
+ </main>
+  <!-- shared:footer -->
+  <footer class="jl-footer jl-reveal">玖莉安的小站 · 即将上线 · 敬请期待</footer>
+  <!-- /shared:footer -->
+  <button class="jl-top" id="jl-top" type="button" aria-label="回到顶部">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+   </svg>
+  </button>
+
+<!-- ====== 反爬虫蜜罐：真人看不到也不会填，脚本自动填表即被识别 ====== -->
+<div id="jl-hp-wrap" aria-hidden="true" tabindex="-1">
+  <form id="jl-hp-form" autocomplete="off" tabindex="-1">
+    <label>Leave this field empty<input type="text" id="jl-hp-name" name="username" tabindex="-1" autocomplete="off"></label>
+    <label><input type="text" id="jl-hp-url" name="website" tabindex="-1" autocomplete="off"></label>
+    <label><input type="checkbox" id="jl-hp-chk" name="agree" tabindex="-1"></label>
+    <input type="hidden" id="jl-hp-ts" name="ts" value="">
+    <button type="submit" id="jl-hp-submit" tabindex="-1">submit</button>
+  </form>
+</div>
+</body>
+</html>

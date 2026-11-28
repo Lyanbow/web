@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf7f0">
+<title>玖莉安的小站</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/site.css">
+<noscript><link rel="stylesheet" href="assets/no-script.css"></noscript>
+<script src="assets/site.js" defer></script>
+<script src="assets/guard.js" defer></script>
+</head>
+<body>
+  <div class="jl-progress" id="jl-progress" aria-hidden="true"></div>
+  <!-- shared:nav -->
+  <nav class="jl-nav" id="jl-nav" aria-label="站内导航">
+   <span class="jl-nav-brand">玖莉安</span>
+   <a href="index.html" aria-current="page">首页</a>
+   <a href="about.html">关于我</a>
+   <a href="roadmap.html">路线图</a>
+   <a href="games.html">游戏</a>
+   <a href="faq.html">问答</a>
+  </nav>
+  <!-- /shared:nav -->
+ <main id="app">
+  <!-- 背景：暖白底 + 柔光 + 彩色粒子 -->
+  <div class="jl-bg" aria-hidden="true">
+   <div class="jl-orb jl-orb-a"></div>
+   <div class="jl-orb jl-orb-b"></div>
+   <div class="jl-orb jl-orb-c"></div>
+   <div class="jl-orb jl-orb-d"></div>
+   <div class="jl-grid"></div>
+   <div class="jl-stage">
+    <div class="jl-ribbon jl-ribbon-1"></div>
+    <div class="jl-ribbon jl-ribbon-2"></div>
+    <div class="jl-blob jl-blob-1"></div>
+    <div class="jl-blob jl-blob-2"></div>
+    <div class="jl-blob jl-blob-3"></div>
+    <div class="jl-blob jl-blob-4"></div>
+    <div class="jl-blob jl-blob-5"></div>
+   </div>
+   <canvas id="jl-particles"></canvas>
+   <div class="jl-topline"></div>
+  </div>
+
+  <section class="jl-hero" id="top">
+   <div>
+    <p class="jl-eyebrow jl-reveal">玖莉安的网站</p>
+    <h1 class="jl-title jl-reveal">即将上线</h1><p class="jl-title-dots jl-reveal" aria-hidden="true"><i></i><i></i><i></i></p>
+    <p class="jl-subline jl-reveal"><span class="jl-phrase">我们即将见面</span><span class="jl-sep">·</span><span class="jl-phrase">敬请期待</span><span class="jl-sep">·</span><span class="jl-em">这里正在悄悄装修</span></p>
+   </div>
+  </section>
+ </main>
+  <!-- shared:footer -->
+  <footer class="jl-footer jl-reveal">玖莉安的小站 · 即将上线 · 敬请期待</footer>
+  <!-- /shared:footer -->
+  <button class="jl-top" id="jl-top" type="button" aria-label="回到顶部">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+   </svg>
+  </button>
+
+<!-- ====== 反爬虫蜜罐：真人看不到也不会填，脚本自动填表即被识别 ====== -->
+<div id="jl-hp-wrap" aria-hidden="true" tabindex="-1">
+  <form id="jl-hp-form" autocomplete="off" tabindex="-1">
+    <label>Leave this field empty<input type="text" id="jl-hp-name" name="username" tabindex="-1" autocomplete="off"></label>
+    <label><input type="text" id="jl-hp-url" name="website" tabindex="-1" autocomplete="off"></label>

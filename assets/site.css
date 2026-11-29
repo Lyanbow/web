@@ -3564,3 +3564,9 @@ body {
   .jl-nav-brand { padding-inline: .25rem; font-size: .75rem; }
   .jl-nav a { padding-inline: .36rem; font-size: .75rem; }
 }
+
+/* 游戏板块 */
+.jl-game-entry { max-width: 42rem; margin: 0 auto; padding: clamp(1.25rem, 4vw, 2rem); }
+.jl-game-play { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1rem; padding: .72rem 1.15rem; border-radius: 999px; color: #fff; background: linear-gradient(94deg, #08798e, #6740d3); font-size: .9rem; font-weight: 600; }
+.jl-game-play:hover { background: linear-gradient(94deg, #086779, #5334b4); }
+.jl-game-play:focus-visible { outline: 2px solid #6740d3; outline-offset: 3px; }

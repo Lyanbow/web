@@ -7,19 +7,6 @@
       try { return decodeURIComponent(escape(bin)); } catch (e) { return bin; }
     } catch (e) { return ""; }
   }
-  function enc(x) {
-    try { return btoa(unescape(encodeURIComponent(x))).split("").reverse().join(""); } catch (e) { return ""; }
-  }
-  var mailEl = document.getElementById("jl-mail-text");
-  var MAIL = dec(mailEl ? mailEl.getAttribute("data-mail") : "");
-  if (mailEl && !mailEl.textContent.trim()) mailEl.textContent = MAIL;
-  var mailBtn = document.getElementById("jl-mail");
-  if (mailBtn && MAIL) mailBtn.setAttribute("aria-label", "复制邮箱地址 " + MAIL);
-  window.JLSecret = { mail: MAIL, enc: enc, dec: dec };
-})();
-
-(function () {
-  "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -359,50 +346,21 @@
     }
   }
 
-  /* ---------- 3. 滚动升起：下滑时区块从下方缓慢升起 ---------- */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll(".jl-reveal"));
-
-  /* 同组错位：同一个父容器里的元素按顺序错开 90ms，像一层层升上来 */
-  reveals.forEach(function (el) {
-    if (el.classList.contains("jl-card")) return; /* 三张卡片走 CSS nth-child 延迟 */
-    var p = el.parentElement, i = 0, kids = p ? p.children : [];
-    for (var k = 0; k < kids.length; k++) {
-      if (kids[k] === el) break;
-      if (kids[k].classList && kids[k].classList.contains("jl-reveal")) i++;
-    }
-    el.style.transitionDelay = Math.min(i * 0.09, 0.45) + "s";
-  });
-
-  function riseIn(el) { el.classList.add("jl-in"); }
-
-  if ("IntersectionObserver" in window) {
-    function revealVisible(entries, observer) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          riseIn(en.target);
-          observer.unobserve(en.target);
+  /* 滚动渐显：首屏、已滚过的正文及不支持观察器的浏览器直接显示。 */
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          entry.target.classList.remove("jl-pending");
+          observer.unobserve(entry.target);
         }
       });
-    }
-    var io = new IntersectionObserver(revealVisible, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
-    var footerIO = new IntersectionObserver(revealVisible, { threshold: 0.06 });
-    reveals.forEach(function (el) {
-      (el.classList.contains("jl-footer") ? footerIO : io).observe(el);
     });
-  } else {
-    /* 老浏览器兜底：滚动时逐块检查位置 */
-    var pending = reveals.slice();
-    function checkRise() {
-      pending = pending.filter(function (el) {
-        var r = el.getBoundingClientRect();
-        var bottomEdge = window.innerHeight * (el.classList.contains("jl-footer") ? 1 : 0.94);
-        if (r.top < bottomEdge && r.bottom > -r.height * 0.2) { riseIn(el); return false; }
-        return true;
-      });
-      if (!pending.length) window.removeEventListener("scroll", checkRise);
-    }
-    window.addEventListener("scroll", checkRise, { passive: true });
-    checkRise();
+    document.querySelectorAll(".jl-reveal").forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      revealObserver.observe(el);
+      el.classList.add("jl-pending");
+    });
   }
 
   /* ---------- 4. 卡片点击弹跳（不跳转） ---------- */
@@ -430,8 +388,11 @@
   /* ---------- 5. 邮箱一键复制 ---------- */
   var mailBtn = document.getElementById("jl-mail");
   var mailHint = document.getElementById("jl-mail-hint");
-  var MAIL = (window.JLSecret && window.JLSecret.mail) || "";
-  if (mailBtn) {
+  var mailEl = document.getElementById("jl-mail-text");
+  var MAIL = mailEl ? dec(mailEl.getAttribute("data-mail")) : "";
+  if (mailBtn && MAIL) {
+    mailEl.textContent = MAIL;
+    mailBtn.setAttribute("aria-label", "复制邮箱地址 " + MAIL);
     mailBtn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();

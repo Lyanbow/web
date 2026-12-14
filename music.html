@@ -237,15 +237,7 @@ a:focus,button:focus,input:focus{outline:none;}
  var idx=-1,rows=[],actx=null,analyser=null,dataArr=null,raf=null,dragging=false;
 
  function fmt(s){if(!isFinite(s)||s<0)return'--:--';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
- /* ===== 音频本地缓存：读取过的曲目存入 IndexedDB，下次直接复用不再下载 ===== */
- var dbP=null, blobCache={};
- function openDB(){ if(dbP)return dbP; dbP=new Promise(function(res,rej){ if(!('indexedDB' in window)){rej(0);return;} var rq=indexedDB.open('jl-audio-cache',1); rq.onupgradeneeded=function(e){var d=e.target.result; if(!d.objectStoreNames.contains('tracks'))d.createObjectStore('tracks');}; rq.onsuccess=function(e){res(e.target.result);}; rq.onerror=function(){rej(0);}; }); return dbP; }
- function idbGet(db,key){ return new Promise(function(res){ try{ var r=db.transaction('tracks','readonly').objectStore('tracks').get(key); r.onsuccess=function(){res(r.result||null);}; r.onerror=function(){res(null);}; }catch(e){res(null);} }); }
- function idbPut(db,key,blob){ try{ var tx=db.transaction('tracks','readwrite'); tx.objectStore('tracks').put(blob,key); }catch(e){} }
- function resolveSrc(src){ if(blobCache[src])return Promise.resolve(blobCache[src]);
-  return openDB().then(function(db){ return idbGet(db,src).then(function(blob){ if(blob){var u=URL.createObjectURL(blob);blobCache[src]=u;return u;} return fetch(src).then(function(r){ if(!r.ok)throw 0; return r.blob(); }).then(function(b){ idbPut(db,src,b); var u=URL.createObjectURL(b);blobCache[src]=u; return u; }); }); }).catch(function(){ return src; }); }
-
- PLAYLIST.forEach(function(t,i){
+PLAYLIST.forEach(function(t,i){
   var el=document.createElement('div');el.className='jl-item';el.tabIndex=0;el.setAttribute('role','button');
   el.innerHTML='<span class="jl-idx">'+String(i+1).padStart(2,'0')+'</span>'+
     '<span class="jl-eq"><i></i><i></i><i></i></span>'+
@@ -271,11 +263,9 @@ a:focus,button:focus,input:focus{outline:none;}
     if(r.dataset.fail){m.innerHTML=(n===i)?'<span class="fail">无法播放 · 检查文件名/格式</span>':PLAYLIST[n].meta;}
   });
   bar.classList.add('show');
-  return resolveSrc(t.src).then(function(u){
-   if(PLAYLIST[idx]!==t)return;
-   if(audio.getAttribute('src')!==u)audio.src=u;
-   if(!keep)audio.load();
-  });
+  audio.src=t.src;
+  if(!keep)audio.load();
+  return Promise.resolve();
  }
  function playTrack(i){load(i).then(function(){if(i===idx)play();});}
  function toggle(i){if(i!==idx){playTrack(i);return;}audio.paused?play():pause();}
@@ -302,37 +292,39 @@ a:focus,button:focus,input:focus{outline:none;}
   raf=requestAnimationFrame(tick);
   var w=wave.clientWidth,h=wave.clientHeight;if(!w)return;
   wctx.clearRect(0,0,w,h);
-  /* 居中基准线：明确从中间这条线往上下对称起伏 */
+  /* 居中基准线：以中间为轴往上下对称起伏 */
   wctx.strokeStyle='rgba(255,255,255,0.08)';wctx.lineWidth=1;
   wctx.beginPath();wctx.moveTo(0,h/2);wctx.lineTo(w,h/2);wctx.stroke();
   var playing=!(audio.paused||audio.ended);
   if(playing&&analyser&&actx&&actx.state==='suspended'){actx.resume();}
   if(playing&&analyser){analyser.getByteFrequencyData(dataArr);}
   var bin=dataArr?dataArr.length:0;
-  var barW=Math.max(4,w/96),gap=barW*0.55,count=Math.floor(w/barW);
-  if(count<8)count=8;
-  var mid=h/2, maxAmp=h*0.46;
+  var count=Math.max(48,Math.round(w/8));   // 条子按屏幕宽度均匀铺满整行
+  var slot=w/count;
+  var barW=Math.max(2,slot*0.46);
+  var mid=h/2, maxAmp=h*0.40;               // 幅度收紧，避免一上来就顶满
   var g=wctx.createLinearGradient(0,0,w,0);
-  /* 两端不再压成透明，让左右整排条子都随音乐跳动，从中间向四周铺开 */
-  g.addColorStop(0,'rgba(129,140,248,.65)');g.addColorStop(.5,'#a78bfa');
-  g.addColorStop(1,'rgba(167,139,250,.65)');
-  wctx.strokeStyle=g;wctx.lineCap='round';wctx.lineWidth=Math.max(2,barW-gap);
+  g.addColorStop(0,'rgba(129,140,248,.6)');g.addColorStop(.5,'#a78bfa');g.addColorStop(1,'rgba(167,139,250,.6)');
+  wctx.strokeStyle=g;wctx.lineCap='round';wctx.lineWidth=barW;
   wctx.beginPath();
   for(var i=0;i<count;i++){
+   var norm=i/(count-1);
+   /* 中间向四周的包络：中线附近最高，越靠两端越矮但仍可见 */
+   var env=0.42+0.58*(1-Math.abs(norm-0.5)*2);
    var v;
    if(playing&&analyser&&bin){
-    var usable=Math.max(8,Math.floor(bin*0.3));
-    var f=i/(count-1)*(usable-1);
-    var i0=Math.floor(f),i1=Math.min(usable-1,i0+1),fr=f-i0;
-    v=(dataArr[i0]*(1-fr)+dataArr[i1]*fr)/255;
-    v=Math.pow(v,1.25)*1.5;
-    if(v>1)v=1;
+    /* 对数频率映射：把整行条子均匀分布到全频段，不再全挤在低频(左端) */
+    var fi=Math.floor((Math.pow(10,norm)-1)/9*(bin-1));
+    var raw=dataArr[fi]/255;
+    var tilt=0.55+norm*2.6;          /* 抬升高频，右侧条子也能跟着跳 */
+    v=Math.pow(Math.min(1,raw*tilt),1.15);
    }else{
-    v=(0.16+0.11*Math.sin(Date.now()/620+i*0.35)+0.06*Math.sin(Date.now()/300+i*0.9))*1.2;
-    if(v<0.03)v=0.03;
+    v=(0.12+0.09*Math.sin(Date.now()/640+norm*Math.PI*4)+0.05*Math.sin(Date.now()/300+norm*Math.PI*7))*1.1;
+    if(v<0.02)v=0.02;
    }
+   v*=env; if(v>1)v=1;
    var amp=v*maxAmp; if(amp>mid-1)amp=mid-1;
-   var x=i*barW+barW/2;
+   var x=slot*i+slot/2;
    wctx.moveTo(x,mid-amp);wctx.lineTo(x,mid+amp);
   }
   wctx.stroke();

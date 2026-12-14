@@ -237,6 +237,13 @@ a:focus,button:focus,input:focus{outline:none;}
  var idx=-1,rows=[],actx=null,analyser=null,dataArr=null,raf=null,dragging=false;
 
  function fmt(s){if(!isFinite(s)||s<0)return'--:--';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+ /* ===== 音频本地缓存：读取过的曲目存入 IndexedDB，下次直接复用不再下载 ===== */
+ var dbP=null, blobCache={};
+ function openDB(){ if(dbP)return dbP; dbP=new Promise(function(res,rej){ if(!('indexedDB' in window)){rej(0);return;} var rq=indexedDB.open('jl-audio-cache',1); rq.onupgradeneeded=function(e){var d=e.target.result; if(!d.objectStoreNames.contains('tracks'))d.createObjectStore('tracks');}; rq.onsuccess=function(e){res(e.target.result);}; rq.onerror=function(){rej(0);}; }); return dbP; }
+ function idbGet(db,key){ return new Promise(function(res){ try{ var r=db.transaction('tracks','readonly').objectStore('tracks').get(key); r.onsuccess=function(){res(r.result||null);}; r.onerror=function(){res(null);}; }catch(e){res(null);} }); }
+ function idbPut(db,key,blob){ try{ var tx=db.transaction('tracks','readwrite'); tx.objectStore('tracks').put(blob,key); }catch(e){} }
+ function resolveSrc(src){ if(blobCache[src])return Promise.resolve(blobCache[src]);
+  return openDB().then(function(db){ return idbGet(db,src).then(function(blob){ if(blob){var u=URL.createObjectURL(blob);blobCache[src]=u;return u;} return fetch(src).then(function(r){ if(!r.ok)throw 0; return r.blob(); }).then(function(b){ idbPut(db,src,b); var u=URL.createObjectURL(b);blobCache[src]=u; return u; }); }); }).catch(function(){ return src; }); }
 
  PLAYLIST.forEach(function(t,i){
   var el=document.createElement('div');el.className='jl-item';el.tabIndex=0;el.setAttribute('role','button');
@@ -257,8 +264,6 @@ a:focus,button:focus,input:focus{outline:none;}
 
  function load(i,keep){
   if(i<0||i>=PLAYLIST.length)return;idx=i;var t=PLAYLIST[i];
-  if(audio.getAttribute('src')!==t.src){audio.src=t.src;}
-  if(!keep)audio.load();
   bname.textContent=t.name;bdl.setAttribute('href',t.dl);
   rows.forEach(function(r,n){r.classList.toggle('on',n===i);
     if(n!==i)r.style.removeProperty('--p');
@@ -266,8 +271,14 @@ a:focus,button:focus,input:focus{outline:none;}
     if(r.dataset.fail){m.innerHTML=(n===i)?'<span class="fail">无法播放 · 检查文件名/格式</span>':PLAYLIST[n].meta;}
   });
   bar.classList.add('show');
+  return resolveSrc(t.src).then(function(u){
+   if(PLAYLIST[idx]!==t)return;
+   if(audio.getAttribute('src')!==u)audio.src=u;
+   if(!keep)audio.load();
+  });
  }
- function toggle(i){if(i!==idx){load(i);play();return;}audio.paused?play():pause();}
+ function playTrack(i){load(i).then(function(){if(i===idx)play();});}
+ function toggle(i){if(i!==idx){playTrack(i);return;}audio.paused?play():pause();}
  function play(){audio.play().then(function(){setPP(true);initCtx();}).catch(function(){});}
  function pause(){audio.pause();setPP(false);}
  function setPP(p){pp.innerHTML=p?ICON_PAUSE:ICON_PLAY;pp.setAttribute('aria-label',p?'暂停':'播放');
@@ -291,6 +302,9 @@ a:focus,button:focus,input:focus{outline:none;}
   raf=requestAnimationFrame(tick);
   var w=wave.clientWidth,h=wave.clientHeight;if(!w)return;
   wctx.clearRect(0,0,w,h);
+  /* 居中基准线：明确从中间这条线往上下对称起伏 */
+  wctx.strokeStyle='rgba(255,255,255,0.08)';wctx.lineWidth=1;
+  wctx.beginPath();wctx.moveTo(0,h/2);wctx.lineTo(w,h/2);wctx.stroke();
   var playing=!(audio.paused||audio.ended);
   if(playing&&analyser&&actx&&actx.state==='suspended'){actx.resume();}
   if(playing&&analyser){analyser.getByteFrequencyData(dataArr);}
@@ -299,8 +313,9 @@ a:focus,button:focus,input:focus{outline:none;}
   if(count<8)count=8;
   var mid=h/2, maxAmp=h*0.46;
   var g=wctx.createLinearGradient(0,0,w,0);
-  g.addColorStop(0,'rgba(129,140,248,0)');g.addColorStop(.12,'#818cf8');
-  g.addColorStop(.88,'#a78bfa');g.addColorStop(1,'rgba(167,139,250,0)');
+  /* 两端不再压成透明，让左右整排条子都随音乐跳动，从中间向四周铺开 */
+  g.addColorStop(0,'rgba(129,140,248,.65)');g.addColorStop(.5,'#a78bfa');
+  g.addColorStop(1,'rgba(167,139,250,.65)');
   wctx.strokeStyle=g;wctx.lineCap='round';wctx.lineWidth=Math.max(2,barW-gap);
   wctx.beginPath();
   for(var i=0;i<count;i++){
@@ -313,8 +328,8 @@ a:focus,button:focus,input:focus{outline:none;}
     v=Math.pow(v,1.25)*1.5;
     if(v>1)v=1;
    }else{
-    v=(0.14+0.10*Math.sin(Date.now()/620+i*0.35)+0.05*Math.sin(Date.now()/300+i*0.9))*1.2;
-    if(v<0.02)v=0.02;
+    v=(0.16+0.11*Math.sin(Date.now()/620+i*0.35)+0.06*Math.sin(Date.now()/300+i*0.9))*1.2;
+    if(v<0.03)v=0.03;
    }
    var amp=v*maxAmp; if(amp>mid-1)amp=mid-1;
    var x=i*barW+barW/2;
@@ -428,10 +443,10 @@ a:focus,button:focus,input:focus{outline:none;}
   rows[idx].querySelector('.jl-meta').innerHTML='<span class="fail">无法播放 · 检查文件名/格式</span>';
   showToast('「'+PLAYLIST[idx].name+'」加载失败');}});
 
- prev.addEventListener('click',function(){load((idx-1+PLAYLIST.length)%PLAYLIST.length);play();});
+ prev.addEventListener('click',function(){playTrack((idx-1+PLAYLIST.length)%PLAYLIST.length);});
  next.addEventListener('click',function(){nextTrack(false);});
- function nextTrack(auto){var n=(idx+1)%PLAYLIST.length;load(n);play();}
- pp.addEventListener('click',function(){if(idx<0){load(0);}audio.paused?play():pause();});
+ function nextTrack(auto){playTrack((idx+1)%PLAYLIST.length);}
+ pp.addEventListener('click',function(){if(idx<0){playTrack(0);}else{audio.paused?play():pause();}});
  vol.addEventListener('input',function(){audio.volume=parseFloat(vol.value);});
  audio.volume=parseFloat(vol.value);
 

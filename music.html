@@ -278,7 +278,7 @@ a:focus,button:focus,input:focus{outline:none;}
   try{
    actx=new (window.AudioContext||window.webkitAudioContext)();
    var src=actx.createMediaElementSource(audio);
-   analyser=actx.createAnalyser();analyser.fftSize=128;analyser.smoothingTimeConstant=.82;
+   analyser=actx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.82;
    src.connect(analyser);analyser.connect(actx.destination);
    dataArr=new Uint8Array(analyser.frequencyBinCount);
   }catch(e){}
@@ -306,8 +306,9 @@ a:focus,button:focus,input:focus{outline:none;}
   for(var i=0;i<count;i++){
    var v;
    if(playing&&analyser&&bin){
-    var f=i/(count-1)*(bin-1);
-    var i0=Math.floor(f),i1=Math.min(bin-1,i0+1),fr=f-i0;
+    var usable=Math.max(8,Math.floor(bin*0.3));
+    var f=i/(count-1)*(usable-1);
+    var i0=Math.floor(f),i1=Math.min(usable-1,i0+1),fr=f-i0;
     v=(dataArr[i0]*(1-fr)+dataArr[i1]*fr)/255;
     v=Math.pow(v,1.25)*1.5;
     if(v>1)v=1;

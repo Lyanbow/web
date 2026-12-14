@@ -14,18 +14,28 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 <style>
-/* ===== 音乐页 · 深色沉浸===== */
+/* ===== 音乐页 · 深色沉浸（本页内联覆盖，不影响其他页面） ===== */
 :root{
   --dbg:#0d0d10; --txt:#e8e8ea; --txt2:rgba(232,232,234,.55); --txt3:rgba(232,232,234,.34);
   --acc:#818cf8; --acc-soft:rgba(129,140,248,.16);
-  --panel:rgba(255,255,255,.04); --line:rgba(255,255,255,.08);
+  --panel:rgba(255,255,255,.05); --line:rgba(255,255,255,.08);
+  --warm-dim:#2a2724; --warm-lit:#f5ede0;
 }
 html,body{background:var(--dbg);color:var(--txt);}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-.jl-bg{background:radial-gradient(900px 600px at 15% -10%,rgba(129,140,248,.16),transparent 60%),radial-gradient(820px 560px at 92% 8%,rgba(167,139,250,.12),transparent 60%),radial-gradient(760px 760px at 50% 115%,rgba(99,102,241,.10),transparent 62%),#0d0d10 !important;}
-.jl-bg .jl-orb,.jl-bg .jl-blob,.jl-bg .jl-ribbon{opacity:.16 !important;mix-blend-mode:screen;filter:blur(60px);}
-.jl-bg .jl-grid{background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) !important;}
-.jl-bg .jl-topline{background:linear-gradient(90deg,transparent,rgba(129,140,248,.55),transparent) !important;}
+
+/* —— 背景：关掉原靛蓝柔光与装饰，换成中性深底 —— */
+.jl-bg{background:#0d0d10 !important;}
+.jl-bg .jl-orb,.jl-bg .jl-blob,.jl-bg .jl-ribbon{display:none !important;}
+.jl-bg .jl-topline{display:none !important;}              /* 去掉顶部彩色渐变线 */
+.jl-bg #jl-particles{display:none !important;}            /* 关掉彩色粒子+连线层 */
+.jl-bg .jl-grid{background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px) !important;opacity:.5;}
+
+/* 3D 跳动方块画布 */
+#jl-cubes{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+/* 极淡噪点纹理（内联 SVG，非外部图片）消除塑料感 */
+#jl-noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 
 .jl-nav{background:rgba(18,18,22,.72) !important;border:1px solid var(--line) !important;box-shadow:0 8px 32px rgba(0,0,0,.45) !important;}
 .jl-nav a{color:var(--txt2) !important;}
@@ -35,14 +45,34 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .jl-top:hover{color:#fff !important;}
 .jl-footer{color:var(--txt3) !important;}
 
-.jl-wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:130px 20px 190px}
-.jl-music-head{text-align:center;margin-bottom:48px}
+.jl-wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:130px 20px 230px}
+.jl-music-head{text-align:center;margin-bottom:26px}
 .jl-music-title{font-size:clamp(30px,6vw,40px);font-weight:800;letter-spacing:-.5px;margin:0 0 12px;background:linear-gradient(135deg,#fff 30%,#8b8b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .jl-music-sub{font-size:14px;color:var(--txt2);letter-spacing:.3px;margin:0}
+
+/* —— 搜索框 —— */
+.jl-search{position:relative;z-index:1;max-width:480px;width:calc(100% - 40px);margin:0 auto 32px;}
+.jl-search-box{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transition:.25s;}
+.jl-search-box svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:var(--txt3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:.25s;}
+.jl-search-box:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(129,140,248,.12),0 0 24px rgba(129,140,248,.25);}
+.jl-search-box:focus-within svg{stroke:var(--acc);}
+.jl-search input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--txt);font-size:14px;font-family:inherit;}
+.jl-search input::placeholder{color:var(--txt3);}
+.jl-search-clear{flex-shrink:0;border:none;background:transparent;color:var(--txt3);cursor:pointer;width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:16px;line-height:1;padding:0;}
+.jl-search-clear:hover{color:var(--txt);background:rgba(255,255,255,.08);}
+.jl-search-clear.show{display:flex;}
+
 .jl-list{display:flex;flex-direction:column;gap:10px}
-.jl-item{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:.25s;cursor:pointer}
+.jl-item{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:.25s;cursor:pointer;width:100%;box-sizing:border-box;position:relative;overflow:hidden}
 .jl-item:hover{background:rgba(255,255,255,.07);transform:translateY(-2px);border-color:rgba(255,255,255,.14)}
 .jl-item.on{border-color:rgba(129,140,248,.45);background:rgba(129,140,248,.08)}
+.jl-item.jl-hit{border-color:rgba(129,140,248,.6);background:rgba(129,140,248,.1);box-shadow:0 0 22px rgba(129,140,248,.28);}
+.jl-item.hide{display:none;}
+/* 当前播放行底部 2px 进度线 */
+.jl-item.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:var(--p,0%);
+  background:linear-gradient(90deg,var(--acc),#a78bfa);border-radius:999px;transition:width .1s linear;}
 .jl-idx{flex-shrink:0;width:26px;text-align:center;font-size:12px;color:var(--txt3);font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .jl-item.on .jl-idx{display:none}
 .jl-eq{flex-shrink:0;width:26px;height:16px;display:none;align-items:flex-end;justify-content:center;gap:2px}
@@ -63,10 +93,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .jl-dl{background:transparent;color:var(--txt3);border:1px solid var(--line);text-decoration:none}
 .jl-dl:hover{color:var(--txt);border-color:rgba(255,255,255,.25)}
 .jl-dl svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jl-empty{display:none;text-align:center;color:var(--txt3);font-size:14px;padding:40px 0}
+.jl-empty.show{display:block;}
 
+/* —— 播放栏 —— */
 .jl-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;transform:translateY(110%);transition:transform .45s cubic-bezier(.22,1,.36,1);background:rgba(14,14,17,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--line);box-shadow:0 -12px 40px rgba(0,0,0,.5)}
 .jl-bar.show{transform:translateY(0)}
-.jl-bar-wave{position:absolute;top:-1px;left:0;width:100%;height:34px;opacity:.55;pointer-events:none}
+/* 波形：独立悬浮在播放栏正上方，不与进度条重叠，铺满屏幕 */
+#jl-wave{position:absolute;left:0;right:0;bottom:100%;width:100%;height:76px;opacity:.7;pointer-events:none;}
 .jl-bar-progwrap{max-width:720px;margin:0 auto;padding:14px 18px 0}
 .jl-bar-prog{position:relative;height:4px;border-radius:999px;background:rgba(255,255,255,.12);cursor:pointer;touch-action:none}
 .jl-bar-fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acc),#a78bfa);pointer-events:none}
@@ -76,7 +110,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .jl-bar-info{flex:1;min-width:0}
 .jl-bar-name{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px}
 .jl-bar-time{font-size:11px;color:var(--txt3);font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.jl-bar-ctrl{display:flex;align-items:center;gap:6px}
+.jl-bar-ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.jl-bar-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .jl-bar-btn{border:none;background:transparent;color:var(--txt2);cursor:pointer;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;text-decoration:none}
 .jl-bar-btn svg{width:15px;height:15px}
 .jl-bar-btn:hover{color:#fff;background:rgba(255,255,255,.06)}
@@ -84,20 +119,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .jl-bar-btn.main:hover{background:#9aa3ff;box-shadow:0 0 18px rgba(129,140,248,.5)}
 .jl-bar-btn.main svg{fill:currentColor}
 .jl-bar-nav svg{fill:currentColor}
-.jl-vol{display:flex;align-items:center;gap:8px;width:92px}
+.jl-vol{display:flex;align-items:center;gap:8px;width:110px;transition:.2s;opacity:.85}
+.jl-vol:hover{opacity:1}
 .jl-vol input{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;cursor:pointer}
-.jl-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--acc);cursor:pointer}
-.jl-vol input::-moz-range-thumb{width:11px;height:11px;border:none;border-radius:50%;background:var(--acc);cursor:pointer}
-.jl-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:90;padding:9px 18px;border-radius:999px;font-size:12px;background:rgba(24,24,28,.92);border:1px solid var(--line);color:var(--txt2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:.35s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.jl-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--acc);cursor:pointer}
+.jl-vol input::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:var(--acc);cursor:pointer}
+.jl-toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%) translateY(20px);z-index:90;padding:9px 18px;border-radius:999px;font-size:12px;background:rgba(24,24,28,.92);border:1px solid var(--line);color:var(--txt2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:.35s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 .jl-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* —— 焦点样式（B 方案）：去掉浏览器默认蓝色 outline 与移动端点击高亮块，换成主色柔和光晕 —— */
+*{-webkit-tap-highlight-color:transparent;}
+.jl-item:focus,.jl-btn:focus,.jl-bar-btn:focus,.jl-search-clear:focus,.jl-top:focus,
+a:focus,button:focus,input:focus{outline:none;}
+.jl-item:focus-visible,.jl-btn:focus-visible,.jl-bar-btn:focus-visible,
+.jl-search-clear:focus-visible,.jl-top:focus-visible{box-shadow:0 0 0 2px rgba(129,140,248,.5);}
+
 @media (max-width:600px){
- .jl-wrap{padding:104px 14px 170px}
+ .jl-wrap{padding:104px 14px 210px}
+ .jl-search{width:calc(100% - 28px);margin-bottom:24px}
  .jl-item{padding:14px;gap:12px}
  .jl-btn{width:34px;height:34px}
  .jl-bar-in{padding:10px 14px 14px;gap:10px}
  .jl-vol{display:none}
  .jl-bar-btn.main{width:36px;height:36px}
  .jl-bar-btn:not(.main){width:30px;height:30px}
+ #jl-wave{height:58px}
+ .jl-toast{bottom:150px}
 }
 </style>
 </head>
@@ -115,35 +161,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   <!-- /shared:nav -->
  <main id="app">
   <div class="jl-bg" aria-hidden="true">
-   <div class="jl-orb jl-orb-a"></div>
-   <div class="jl-orb jl-orb-b"></div>
-   <div class="jl-orb jl-orb-c"></div>
-   <div class="jl-orb jl-orb-d"></div>
    <div class="jl-grid"></div>
-   <div class="jl-stage">
-    <div class="jl-ribbon jl-ribbon-1"></div>
-    <div class="jl-ribbon jl-ribbon-2"></div>
-    <div class="jl-blob jl-blob-1"></div>
-    <div class="jl-blob jl-blob-2"></div>
-    <div class="jl-blob jl-blob-3"></div>
-    <div class="jl-blob jl-blob-4"></div>
-    <div class="jl-blob jl-blob-5"></div>
-   </div>
    <canvas id="jl-particles"></canvas>
-   <div class="jl-topline"></div>
   </div>
+  <canvas id="jl-cubes" aria-hidden="true"></canvas>
+  <div id="jl-noise" aria-hidden="true"></div>
 
   <div class="jl-wrap">
    <header class="jl-music-head">
     <h1 class="jl-music-title">音乐</h1>
     <p class="jl-music-sub">点击播放，底部播放栏支持拖拽进度</p>
    </header>
+   <div class="jl-search">
+    <div class="jl-search-box">
+     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+     <input type="text" id="jl-search-input" placeholder="搜索歌曲…" autocomplete="off" aria-label="搜索歌曲">
+     <button class="jl-search-clear" id="jl-search-clear" type="button" aria-label="清空">×</button>
+    </div>
+   </div>
    <div class="jl-list" id="jl-list"></div>
+   <div class="jl-empty" id="jl-empty">还没找到喵～</div>
   </div>
  </main>
 
  <div class="jl-bar" id="jl-bar">
-  <canvas class="jl-bar-wave" id="jl-wave"></canvas>
+  <canvas id="jl-wave"></canvas>
   <div class="jl-bar-progwrap">
    <div class="jl-bar-prog" id="jl-prog">
     <div class="jl-bar-fill" id="jl-fill"></div>
@@ -160,8 +202,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     <button class="jl-bar-btn main" id="jl-pp" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
     <button class="jl-bar-btn jl-bar-nav" id="jl-next" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
    </div>
-   <div class="jl-vol"><input type="range" id="jl-vol" min="0" max="1" step="0.01" value="0.8" aria-label="音量"></div>
-   <a class="jl-bar-btn" id="jl-bdl" href="#" download aria-label="下载"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a>
+   <div class="jl-bar-right">
+    <div class="jl-vol"><input type="range" id="jl-vol" min="0" max="1" step="0.01" value="0.8" aria-label="音量"></div>
+    <a class="jl-bar-btn" id="jl-bdl" href="#" download aria-label="下载"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a>
+   </div>
   </div>
  </div>
  <div class="jl-toast" id="jl-toast"></div>
@@ -186,6 +230,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
  var cur=$('jl-cur'),dur=$('jl-dur'),bname=$('jl-bname');
  var pp=$('jl-pp'),prev=$('jl-prev'),next=$('jl-next'),bdl=$('jl-bdl'),vol=$('jl-vol');
  var wave=$('jl-wave'),wctx=wave.getContext('2d');
+ var searchInput=$('jl-search-input'),searchClear=$('jl-search-clear'),emptyTip=$('jl-empty');
 
  var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
  var ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
@@ -194,7 +239,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
  function fmt(s){if(!isFinite(s)||s<0)return'--:--';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 
  PLAYLIST.forEach(function(t,i){
-  var el=document.createElement('div');el.className='jl-item';
+  var el=document.createElement('div');el.className='jl-item';el.tabIndex=0;el.setAttribute('role','button');
   el.innerHTML='<span class="jl-idx">'+String(i+1).padStart(2,'0')+'</span>'+
     '<span class="jl-eq"><i></i><i></i><i></i></span>'+
     '<div class="jl-info"><div class="jl-name"></div><div class="jl-meta"></div></div>'+
@@ -216,6 +261,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   if(!keep)audio.load();
   bname.textContent=t.name;bdl.setAttribute('href',t.dl);
   rows.forEach(function(r,n){r.classList.toggle('on',n===i);
+    if(n!==i)r.style.removeProperty('--p');
     var m=r.querySelector('.jl-meta');
     if(r.dataset.fail){m.innerHTML=(n===i)?'<span class="fail">无法播放 · 检查文件名/格式</span>':PLAYLIST[n].meta;}
   });
@@ -245,24 +291,135 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   raf=requestAnimationFrame(tick);
   var w=wave.clientWidth,h=wave.clientHeight;if(!w)return;
   wctx.clearRect(0,0,w,h);
-  var N=56,gap=w/N,playing=!(audio.paused||audio.ended);
+  var playing=!(audio.paused||audio.ended);
   if(playing&&analyser&&actx&&actx.state==='suspended'){actx.resume();}
   if(playing&&analyser){analyser.getByteFrequencyData(dataArr);}
+  var bin=dataArr?dataArr.length:0;
+  var barW=Math.max(4,w/96),gap=barW*0.55,count=Math.floor(w/barW);
+  if(count<8)count=8;
+  var mid=h/2, maxAmp=h*0.46;
+  var g=wctx.createLinearGradient(0,0,w,0);
+  g.addColorStop(0,'rgba(129,140,248,0)');g.addColorStop(.12,'#818cf8');
+  g.addColorStop(.88,'#a78bfa');g.addColorStop(1,'rgba(167,139,250,0)');
+  wctx.strokeStyle=g;wctx.lineCap='round';wctx.lineWidth=Math.max(2,barW-gap);
   wctx.beginPath();
-  for(var i=0;i<N;i++){
+  for(var i=0;i<count;i++){
    var v;
-   if(playing&&analyser&&dataArr){v=dataArr[Math.floor(i/N*dataArr.length*0.7)]/255;v=Math.pow(v,1.3);}
-   else{v=0.12+0.08*Math.sin(Date.now()/600+i*0.35);}
-   var x=i*gap+gap/2,amp=v*(h/2-2),y=h/2-amp;
-   if(i===0)wctx.moveTo(x,y);else wctx.lineTo(x,y);
+   if(playing&&analyser&&bin){
+    var f=i/(count-1)*(bin-1);
+    var i0=Math.floor(f),i1=Math.min(bin-1,i0+1),fr=f-i0;
+    v=(dataArr[i0]*(1-fr)+dataArr[i1]*fr)/255;
+    v=Math.pow(v,1.25)*1.5;
+    if(v>1)v=1;
+   }else{
+    v=(0.14+0.10*Math.sin(Date.now()/620+i*0.35)+0.05*Math.sin(Date.now()/300+i*0.9))*1.2;
+    if(v<0.02)v=0.02;
+   }
+   var amp=v*maxAmp; if(amp>mid-1)amp=mid-1;
+   var x=i*barW+barW/2;
+   wctx.moveTo(x,mid-amp);wctx.lineTo(x,mid+amp);
   }
-  var g=wctx.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(129,140,248,0)');
-  g.addColorStop(.15,'#818cf8');g.addColorStop(.85,'#a78bfa');g.addColorStop(1,'rgba(167,139,250,0)');
-  wctx.strokeStyle=g;wctx.lineWidth=1.5;wctx.lineJoin='round';wctx.stroke();
+  wctx.stroke();
  }
+
+ /* ===== 背景：5–6 个暖灰 3D 大立方体，各自缓慢浮动 ===== */
+ var cubes=$('jl-cubes'),cctx=cubes.getContext('2d');
+ var cubeList=[],craf=null,mouse={x:-9999,y:-9999,on:false};
+ var COL_DIM=[51,47,42], COL_LIT=[233,225,210];   // #332f2a -> 高点收敛，不刺眼
+ function rgb(c){return 'rgb('+c[0]+','+c[1]+','+c[2]+')';}
+ function shade(c,k){return [Math.min(255,c[0]*k)|0,Math.min(255,c[1]*k)|0,Math.min(255,c[2]*k)|0];}
+ function lerp(a,b,t){return a+(b-a)*t;}
+ function layoutCubes(){
+  var vw=window.innerWidth,vh=window.innerHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  cubes.width=vw*dpr;cubes.height=vh*dpr;cubes.style.width=vw+'px';cubes.style.height=vh+'px';
+  cctx.setTransform(dpr,0,0,dpr,0,0);
+  var mobile=vw<600;
+  // 横向铺开在 12%~88% 区间、纵向落在歌单下方到页面底部之间，互不重叠；两档大小交错，大的不挨着大的
+  // 每项 [fx, fy, big, period秒]：桌面 10 个（4 大 + 6 中），手机 5 个（2 大 + 3 中）
+  var slots=mobile
+    ?[[0.22,0.60,1,14],[0.76,0.58,0,12],[0.50,0.78,1,18],[0.28,0.80,0,15],[0.74,0.76,0,13]]
+    :[[0.16,0.58,1,13],[0.40,0.58,0,16],[0.64,0.58,1,12],[0.86,0.58,0,18],
+      [0.28,0.72,0,14],[0.52,0.72,1,17],[0.76,0.72,0,15],
+      [0.18,0.84,0,12],[0.46,0.84,0,16],[0.68,0.84,1,13]];
+  var unit=Math.min(vw,vh)*(mobile?0.115:0.128);
+  cubeList=slots.map(function(s,i){
+   var big=!!s[2];                  // 两档尺寸：桌面 4 大 + 6 中，手机 2 大 + 3 中
+   return {fx:s[0],fy:s[1],r:unit*(big?1.0:0.70),depth:unit*(big?0.80:0.56),
+     freq:1/s[3],                   // 周期 12~18 秒，各自错开，缓慢沉浮
+     phase:i*1.27, amp:35,          // 浮动幅度 ±35px
+     ox:0,oy:0};
+  });
+ }
+ function drawCube(c,t){
+  var vw=window.innerWidth,vh=window.innerHeight;
+  var baseX=c.fx*vw+c.ox, baseY=c.fy*vh+c.oy;
+  var wave=Math.sin(t*c.freq*Math.PI*2+c.phase);
+  var cy=baseY+wave*c.amp;
+  var lit=(wave+1)/2;
+  var topFade=Math.max(0,Math.min(1,(cy-vh*0.40)/(vh*0.24)));
+  // 静止(lit约0.5)也清晰可见；高点更亮、低点更暗，靠亮暗对比而非幅度撑存在感
+  var alpha=(0.34+0.32*lit)*(0.55+0.45*topFade); if(alpha<0.24)alpha=0.24;
+  var base=[lerp(COL_DIM[0],COL_LIT[0],lit*0.9)|0,lerp(COL_DIM[1],COL_LIT[1],lit*0.9)|0,lerp(COL_DIM[2],COL_LIT[2],lit*0.9)|0];
+  var r=c.r, rh=r*0.5, bh=c.depth;
+  var A=[baseX,cy-rh], B=[baseX+r,cy], C=[baseX,cy+rh], D=[baseX-r,cy];
+  cctx.globalAlpha=alpha;
+  cctx.fillStyle=rgb(base);
+  cctx.beginPath();cctx.moveTo(A[0],A[1]);cctx.lineTo(B[0],B[1]);cctx.lineTo(C[0],C[1]);cctx.lineTo(D[0],D[1]);cctx.closePath();cctx.fill();
+  cctx.fillStyle=rgb(shade(base,0.62));
+  cctx.beginPath();cctx.moveTo(B[0],B[1]);cctx.lineTo(C[0],C[1]);cctx.lineTo(C[0],C[1]+bh);cctx.lineTo(B[0],B[1]+bh);cctx.closePath();cctx.fill();
+  cctx.fillStyle=rgb(shade(base,0.46));
+  cctx.beginPath();cctx.moveTo(D[0],D[1]);cctx.lineTo(C[0],C[1]);cctx.lineTo(C[0],C[1]+bh);cctx.lineTo(D[0],D[1]+bh);cctx.closePath();cctx.fill();
+  cctx.globalAlpha=alpha*0.5;cctx.strokeStyle='rgba(255,250,240,.5)';cctx.lineWidth=1;
+  cctx.beginPath();cctx.moveTo(A[0],A[1]);cctx.lineTo(B[0],B[1]);cctx.lineTo(C[0],C[1]);cctx.lineTo(D[0],D[1]);cctx.closePath();cctx.stroke();
+  cctx.globalAlpha=1;
+ }
+ function cubesLoop(){
+  craf=requestAnimationFrame(cubesLoop);
+  var vw=window.innerWidth,vh=window.innerHeight,t=Date.now()/1000;
+  cctx.clearRect(0,0,vw,vh);
+  for(var i=0;i<cubeList.length;i++){
+   var c=cubeList[i];
+   if(mouse.on){
+    var cx=c.fx*vw+c.ox, cy=c.fy*vh+c.oy;
+    var dx=cx-mouse.x, dy=cy-mouse.y, d=Math.hypot(dx,dy), R=220;
+    var tx=0,ty=0;
+    if(d<R && d>0.01){var push=(R-d)/R*46; tx=dx/d*push; ty=dy/d*push;}
+    c.ox+=(tx-c.ox)*0.08; c.oy+=(ty-c.oy)*0.08;
+   }else{ c.ox*=0.9; c.oy*=0.9; }
+   drawCube(c,t);
+  }
+ }
+ window.addEventListener('resize',layoutCubes);layoutCubes();cubesLoop();
+ window.addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;});
+ window.addEventListener('mouseout',function(){mouse.on=false;});
+
+ /* ===== 搜索过滤 ===== */
+ var hitTimers=[];
+ function doSearch(q){
+  q=(q||'').trim().toLowerCase();
+  hitTimers.forEach(clearTimeout);hitTimers=[];
+  rows.forEach(function(r){r.classList.remove('jl-hit');});
+  var any=false;
+  rows.forEach(function(r,n){
+   var name=(PLAYLIST[n].name||'').toLowerCase();
+   var match=q && name.indexOf(q)!==-1;
+   var visible=!q || match;
+   r.classList.toggle('hide',!visible);
+   if(visible)any=true;
+   if(match){
+    r.classList.add('jl-hit');
+    var tm=setTimeout(function(){r.classList.remove('jl-hit');},1500);
+    hitTimers.push(tm);
+   }
+  });
+  emptyTip.classList.toggle('show', !!q && !any);
+ }
+ searchInput.addEventListener('input',function(){doSearch(searchInput.value);searchClear.classList.toggle('show',!!searchInput.value);});
+ searchClear.addEventListener('click',function(){searchInput.value='';doSearch('');searchClear.classList.remove('show');searchInput.focus();});
 
  audio.addEventListener('timeupdate',function(){if(dragging)return;var r=audio.currentTime/audio.duration||0;
   fill.style.width=r*100+'%';knob.style.left=r*100+'%';cur.textContent=fmt(audio.currentTime);
+  if(idx>=0&&rows[idx])rows[idx].style.setProperty('--p',(r*100)+'%');
   try{sessionStorage.setItem('jl_pos',audio.currentTime);sessionStorage.setItem('jl_idx',idx);}catch(e){}});
  audio.addEventListener('loadedmetadata',function(){dur.textContent=fmt(audio.duration);});
  audio.addEventListener('ended',function(){nextTrack(true);});

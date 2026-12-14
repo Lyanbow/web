@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fbf7f0">
+<meta name="theme-color" content="#0d0d10">
 <title>音乐 | 玖莉安的小站</title>
 <meta name="description" content="玖莉安的音乐分享区，可在线试听与下载。">
 <link rel="canonical" href="https://lyanbow.com/music.html">
@@ -14,29 +14,90 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 <style>
-/* 音乐页新增样式*/
-.jl-wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:120px 20px 80px}
-.jl-music-head{text-align:center;margin-bottom:40px}
-.jl-music-title{font-size:34px;font-weight:700;margin:0 0 10px;background:linear-gradient(120deg,#2f80ed,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.jl-music-sub{font-size:15px;opacity:.62;margin:0}
-.jl-music-sec{margin-bottom:38px}
-.jl-music-sec h2{font-size:18px;font-weight:600;margin:0 0 16px;padding-left:12px;border-left:3px solid #8b5cf6}
-.jl-music-list{display:flex;flex-direction:column;gap:12px}
-.jl-music-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(0,0,0,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(120,120,160,.08);transition:transform .2s,box-shadow .2s}
-.jl-music-item:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(120,120,160,.14)}
-.jl-music-info{display:flex;flex-direction:column;gap:4px;min-width:0}
-.jl-music-name{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.jl-music-meta{font-size:13px;opacity:.55}
-.jl-music-ops{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.jl-music-audio{height:36px;width:210px}
-.jl-music-btn{display:inline-block;padding:8px 20px;border-radius:999px;font-size:14px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#2f80ed,#8b5cf6);transition:transform .2s,box-shadow .2s;white-space:nowrap}
-.jl-music-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(139,92,246,.45)}
-@media (max-width:640px){
- .jl-wrap{padding:96px 16px 56px}
- .jl-music-title{font-size:26px}
- .jl-music-item{flex-direction:column;align-items:stretch}
- .jl-music-ops{justify-content:space-between}
- .jl-music-audio{width:100%}
+/* ===== 音乐页 · 深色沉浸===== */
+:root{
+  --dbg:#0d0d10; --txt:#e8e8ea; --txt2:rgba(232,232,234,.55); --txt3:rgba(232,232,234,.34);
+  --acc:#818cf8; --acc-soft:rgba(129,140,248,.16);
+  --panel:rgba(255,255,255,.04); --line:rgba(255,255,255,.08);
+}
+html,body{background:var(--dbg);color:var(--txt);}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.jl-bg{background:radial-gradient(900px 600px at 15% -10%,rgba(129,140,248,.16),transparent 60%),radial-gradient(820px 560px at 92% 8%,rgba(167,139,250,.12),transparent 60%),radial-gradient(760px 760px at 50% 115%,rgba(99,102,241,.10),transparent 62%),#0d0d10 !important;}
+.jl-bg .jl-orb,.jl-bg .jl-blob,.jl-bg .jl-ribbon{opacity:.16 !important;mix-blend-mode:screen;filter:blur(60px);}
+.jl-bg .jl-grid{background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) !important;}
+.jl-bg .jl-topline{background:linear-gradient(90deg,transparent,rgba(129,140,248,.55),transparent) !important;}
+
+.jl-nav{background:rgba(18,18,22,.72) !important;border:1px solid var(--line) !important;box-shadow:0 8px 32px rgba(0,0,0,.45) !important;}
+.jl-nav a{color:var(--txt2) !important;}
+.jl-nav a:hover{color:var(--txt) !important;background:rgba(255,255,255,.06) !important;}
+.jl-nav a[aria-current="page"]{color:#fff !important;background:var(--acc-soft) !important;}
+.jl-top{background:rgba(24,24,28,.9) !important;color:var(--txt2) !important;border:1px solid var(--line) !important;}
+.jl-top:hover{color:#fff !important;}
+.jl-footer{color:var(--txt3) !important;}
+
+.jl-wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:130px 20px 190px}
+.jl-music-head{text-align:center;margin-bottom:48px}
+.jl-music-title{font-size:clamp(30px,6vw,40px);font-weight:800;letter-spacing:-.5px;margin:0 0 12px;background:linear-gradient(135deg,#fff 30%,#8b8b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.jl-music-sub{font-size:14px;color:var(--txt2);letter-spacing:.3px;margin:0}
+.jl-list{display:flex;flex-direction:column;gap:10px}
+.jl-item{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:.25s;cursor:pointer}
+.jl-item:hover{background:rgba(255,255,255,.07);transform:translateY(-2px);border-color:rgba(255,255,255,.14)}
+.jl-item.on{border-color:rgba(129,140,248,.45);background:rgba(129,140,248,.08)}
+.jl-idx{flex-shrink:0;width:26px;text-align:center;font-size:12px;color:var(--txt3);font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.jl-item.on .jl-idx{display:none}
+.jl-eq{flex-shrink:0;width:26px;height:16px;display:none;align-items:flex-end;justify-content:center;gap:2px}
+.jl-item.on .jl-eq{display:flex}
+.jl-eq i{width:2px;height:4px;background:var(--acc);border-radius:1px;animation:jleq 1s ease-in-out infinite}
+.jl-eq i:nth-child(2){animation-delay:.15s}.jl-eq i:nth-child(3){animation-delay:.3s}
+@keyframes jleq{0%,100%{height:4px}50%{height:15px}}
+.jl-info{flex:1;min-width:0}
+.jl-name{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}
+.jl-meta{font-size:12px;color:var(--txt3)}
+.jl-meta .fail{color:#f87171}
+.jl-ops{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.jl-btn{flex-shrink:0;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;transition:.2s}
+.jl-btn svg{width:14px;height:14px}
+.jl-play{background:var(--acc);color:#0d0d10}
+.jl-play:hover{transform:scale(1.08);box-shadow:0 0 20px rgba(129,140,248,.5)}
+.jl-play svg{fill:currentColor}
+.jl-dl{background:transparent;color:var(--txt3);border:1px solid var(--line);text-decoration:none}
+.jl-dl:hover{color:var(--txt);border-color:rgba(255,255,255,.25)}
+.jl-dl svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.jl-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;transform:translateY(110%);transition:transform .45s cubic-bezier(.22,1,.36,1);background:rgba(14,14,17,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--line);box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+.jl-bar.show{transform:translateY(0)}
+.jl-bar-wave{position:absolute;top:-1px;left:0;width:100%;height:34px;opacity:.55;pointer-events:none}
+.jl-bar-progwrap{max-width:720px;margin:0 auto;padding:14px 18px 0}
+.jl-bar-prog{position:relative;height:4px;border-radius:999px;background:rgba(255,255,255,.12);cursor:pointer;touch-action:none}
+.jl-bar-fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acc),#a78bfa);pointer-events:none}
+.jl-bar-knob{position:absolute;top:50%;left:0;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 0 10px rgba(129,140,248,.8)}
+.jl-bar-prog:hover .jl-bar-knob,.jl-bar.drag .jl-bar-knob{opacity:1}
+.jl-bar-in{max-width:720px;margin:0 auto;padding:12px 18px 16px;display:flex;align-items:center;gap:14px}
+.jl-bar-info{flex:1;min-width:0}
+.jl-bar-name{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px}
+.jl-bar-time{font-size:11px;color:var(--txt3);font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.jl-bar-ctrl{display:flex;align-items:center;gap:6px}
+.jl-bar-btn{border:none;background:transparent;color:var(--txt2);cursor:pointer;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s;text-decoration:none}
+.jl-bar-btn svg{width:15px;height:15px}
+.jl-bar-btn:hover{color:#fff;background:rgba(255,255,255,.06)}
+.jl-bar-btn.main{background:var(--acc);color:#0d0d10;width:40px;height:40px}
+.jl-bar-btn.main:hover{background:#9aa3ff;box-shadow:0 0 18px rgba(129,140,248,.5)}
+.jl-bar-btn.main svg{fill:currentColor}
+.jl-bar-nav svg{fill:currentColor}
+.jl-vol{display:flex;align-items:center;gap:8px;width:92px}
+.jl-vol input{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;cursor:pointer}
+.jl-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--acc);cursor:pointer}
+.jl-vol input::-moz-range-thumb{width:11px;height:11px;border:none;border-radius:50%;background:var(--acc);cursor:pointer}
+.jl-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);z-index:90;padding:9px 18px;border-radius:999px;font-size:12px;background:rgba(24,24,28,.92);border:1px solid var(--line);color:var(--txt2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:.35s;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.jl-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:600px){
+ .jl-wrap{padding:104px 14px 170px}
+ .jl-item{padding:14px;gap:12px}
+ .jl-btn{width:34px;height:34px}
+ .jl-bar-in{padding:10px 14px 14px;gap:10px}
+ .jl-vol{display:none}
+ .jl-bar-btn.main{width:36px;height:36px}
+ .jl-bar-btn:not(.main){width:30px;height:30px}
 }
 </style>
 </head>
@@ -50,11 +111,9 @@
    <a href="games.html">游戏</a>
    <a href="roadmap.html" >路线图</a>
    <a href="faq.html">问答</a>
-
   </nav>
   <!-- /shared:nav -->
  <main id="app">
-  <!-- 背景：暖白底 + 柔光 + 彩色粒子-->
   <div class="jl-bg" aria-hidden="true">
    <div class="jl-orb jl-orb-a"></div>
    <div class="jl-orb jl-orb-b"></div>
@@ -77,44 +136,173 @@
   <div class="jl-wrap">
    <header class="jl-music-head">
     <h1 class="jl-music-title">音乐</h1>
-    <p class="jl-music-sub">这里放我喜欢的一些曲子，可以试听也可以下载。</p>
+    <p class="jl-music-sub">点击播放，底部播放栏支持拖拽进度</p>
    </header>
-
-   <section class="jl-music-sec">
-    <h2>单曲</h2>
-    <div class="jl-music-list">
-<!--音乐一-->
-     <div class="jl-music-item">
-      <div class="jl-music-info">
-       <span class="jl-music-name">坂本龙一 (さかもと りゅういち)&Judy Kang - Three - Merry Christmas Mr. La</span>
-       <span class="jl-music-meta">MP3 · 11.1 MB</span>
-      </div>
-      <div class="jl-music-ops">
-       <audio class="jl-music-audio" controls preload="none">
-        <source src="music/坂本龙一 (さかもと りゅういち)&Judy Kang - Three - Merry Christmas Mr. La [mqms2].ogg" type="audio/mpeg">
-       </audio>
-       <a class="jl-music-btn" href="music/example.mp3" download>下载</a>
-      </div>
-     </div>
-     <!--音乐二-->
-     <div class="jl-music-item">
-      <div class="jl-music-info">
-       <span class="jl-music-name">Peter Roe - Last Reunion (最后的重逢)</span>
-       <span class="jl-music-meta">MP3 · 31.0 MB</span>
-      </div>
-      <div class="jl-music-ops">
-       <audio class="jl-music-audio" controls preload="none">
-        <source src="music/Peter Roe - Last Reunion (最后的重逢) [mqms2].ogg" type="audio/mpeg">
-       </audio>
-       <a class="jl-music-btn" href="music/example.mp3" download>下载</a>
-      </div>
-     </div>
-     <!-- 复制上面整块 .jl-music-item 粘贴到此处下方，改三处：显示名、meta、src/href 文件名 -->
-
-    </div>
-   </section>
+   <div class="jl-list" id="jl-list"></div>
   </div>
  </main>
+
+ <div class="jl-bar" id="jl-bar">
+  <canvas class="jl-bar-wave" id="jl-wave"></canvas>
+  <div class="jl-bar-progwrap">
+   <div class="jl-bar-prog" id="jl-prog">
+    <div class="jl-bar-fill" id="jl-fill"></div>
+    <div class="jl-bar-knob" id="jl-knob"></div>
+   </div>
+  </div>
+  <div class="jl-bar-in">
+   <div class="jl-bar-info">
+    <div class="jl-bar-name" id="jl-bname">—</div>
+    <div class="jl-bar-time"><span id="jl-cur">0:00</span> / <span id="jl-dur">--:--</span></div>
+   </div>
+   <div class="jl-bar-ctrl">
+    <button class="jl-bar-btn jl-bar-nav" id="jl-prev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-11-7z"/></svg></button>
+    <button class="jl-bar-btn main" id="jl-pp" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <button class="jl-bar-btn jl-bar-nav" id="jl-next" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+   </div>
+   <div class="jl-vol"><input type="range" id="jl-vol" min="0" max="1" step="0.01" value="0.8" aria-label="音量"></div>
+   <a class="jl-bar-btn" id="jl-bdl" href="#" download aria-label="下载"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a>
+  </div>
+ </div>
+ <div class="jl-toast" id="jl-toast"></div>
+ <audio id="jl-audio" preload="metadata"></audio>
+
+<script>
+(function(){
+ var PLAYLIST=[
+  {name:"Merry Christmas Mr. Lawrence — 坂本龍一 & Judy Kang",
+   src:"music/坂本龙一 (さかもと りゅういち)&Judy Kang - Three - Merry Christmas Mr. La [mqms2].ogg",
+   dl:"music/坂本龙一 (さかもと りゅういち)&Judy Kang - Three - Merry Christmas Mr. La [mqms2].ogg",
+   meta:"OGG · 11.1 MB",type:"audio/ogg"},
+  {name:"music/Peter Roe - Last Reunion (最后的重逢)",
+   src:"music/Peter Roe - Last Reunion (最后的重逢) [mqms2].ogg",
+   dl:"music/Peter Roe - Last Reunion (最后的重逢) [mqms2].ogg",
+   meta:"OGG · 9.72 MB",type:"audio/ogg"}
+ ];
+
+ var $=function(id){return document.getElementById(id);};
+ var list=$('jl-list'),audio=$('jl-audio'),bar=$('jl-bar'),toast=$('jl-toast');
+ var prog=$('jl-prog'),fill=$('jl-fill'),knob=$('jl-knob');
+ var cur=$('jl-cur'),dur=$('jl-dur'),bname=$('jl-bname');
+ var pp=$('jl-pp'),prev=$('jl-prev'),next=$('jl-next'),bdl=$('jl-bdl'),vol=$('jl-vol');
+ var wave=$('jl-wave'),wctx=wave.getContext('2d');
+
+ var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+ var ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+ var idx=-1,rows=[],actx=null,analyser=null,dataArr=null,raf=null,dragging=false;
+
+ function fmt(s){if(!isFinite(s)||s<0)return'--:--';s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+
+ PLAYLIST.forEach(function(t,i){
+  var el=document.createElement('div');el.className='jl-item';
+  el.innerHTML='<span class="jl-idx">'+String(i+1).padStart(2,'0')+'</span>'+
+    '<span class="jl-eq"><i></i><i></i><i></i></span>'+
+    '<div class="jl-info"><div class="jl-name"></div><div class="jl-meta"></div></div>'+
+    '<div class="jl-ops">'+
+    '<button class="jl-btn jl-play" aria-label="播放">'+ICON_PLAY+'</button>'+
+    '<a class="jl-btn jl-dl" download aria-label="下载"><svg viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a>'+
+    '</div>';
+  el.querySelector('.jl-name').textContent=t.name;
+  el.querySelector('.jl-meta').textContent=t.meta;
+  el.querySelector('.jl-dl').setAttribute('href',t.dl);
+  el.querySelector('.jl-play').addEventListener('click',function(e){e.stopPropagation();toggle(i);});
+  el.addEventListener('click',function(){toggle(i);});
+  list.appendChild(el);rows.push(el);
+ });
+
+ function load(i,keep){
+  if(i<0||i>=PLAYLIST.length)return;idx=i;var t=PLAYLIST[i];
+  if(audio.getAttribute('src')!==t.src){audio.src=t.src;}
+  if(!keep)audio.load();
+  bname.textContent=t.name;bdl.setAttribute('href',t.dl);
+  rows.forEach(function(r,n){r.classList.toggle('on',n===i);
+    var m=r.querySelector('.jl-meta');
+    if(r.dataset.fail){m.innerHTML=(n===i)?'<span class="fail">无法播放 · 检查文件名/格式</span>':PLAYLIST[n].meta;}
+  });
+  bar.classList.add('show');
+ }
+ function toggle(i){if(i!==idx){load(i);play();return;}audio.paused?play():pause();}
+ function play(){audio.play().then(function(){setPP(true);initCtx();}).catch(function(){});}
+ function pause(){audio.pause();setPP(false);}
+ function setPP(p){pp.innerHTML=p?ICON_PAUSE:ICON_PLAY;pp.setAttribute('aria-label',p?'暂停':'播放');
+  if(idx>=0&&rows[idx]){var b=rows[idx].querySelector('.jl-play');b.innerHTML=p?ICON_PAUSE:ICON_PLAY;}}
+
+ function initCtx(){
+  if(actx)return;
+  try{
+   actx=new (window.AudioContext||window.webkitAudioContext)();
+   var src=actx.createMediaElementSource(audio);
+   analyser=actx.createAnalyser();analyser.fftSize=128;analyser.smoothingTimeConstant=.82;
+   src.connect(analyser);analyser.connect(actx.destination);
+   dataArr=new Uint8Array(analyser.frequencyBinCount);
+  }catch(e){}
+  if(!raf)tick();
+ }
+ function sizeWave(){var r=wave.getBoundingClientRect();var dpr=window.devicePixelRatio||1;
+  wave.width=r.width*dpr;wave.height=r.height*dpr;wctx.setTransform(dpr,0,0,dpr,0,0);}
+ window.addEventListener('resize',sizeWave);sizeWave();
+ function tick(){
+  raf=requestAnimationFrame(tick);
+  var w=wave.clientWidth,h=wave.clientHeight;if(!w)return;
+  wctx.clearRect(0,0,w,h);
+  var N=56,gap=w/N,playing=!(audio.paused||audio.ended);
+  if(playing&&analyser&&actx&&actx.state==='suspended'){actx.resume();}
+  if(playing&&analyser){analyser.getByteFrequencyData(dataArr);}
+  wctx.beginPath();
+  for(var i=0;i<N;i++){
+   var v;
+   if(playing&&analyser&&dataArr){v=dataArr[Math.floor(i/N*dataArr.length*0.7)]/255;v=Math.pow(v,1.3);}
+   else{v=0.12+0.08*Math.sin(Date.now()/600+i*0.35);}
+   var x=i*gap+gap/2,amp=v*(h/2-2),y=h/2-amp;
+   if(i===0)wctx.moveTo(x,y);else wctx.lineTo(x,y);
+  }
+  var g=wctx.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(129,140,248,0)');
+  g.addColorStop(.15,'#818cf8');g.addColorStop(.85,'#a78bfa');g.addColorStop(1,'rgba(167,139,250,0)');
+  wctx.strokeStyle=g;wctx.lineWidth=1.5;wctx.lineJoin='round';wctx.stroke();
+ }
+
+ audio.addEventListener('timeupdate',function(){if(dragging)return;var r=audio.currentTime/audio.duration||0;
+  fill.style.width=r*100+'%';knob.style.left=r*100+'%';cur.textContent=fmt(audio.currentTime);
+  try{sessionStorage.setItem('jl_pos',audio.currentTime);sessionStorage.setItem('jl_idx',idx);}catch(e){}});
+ audio.addEventListener('loadedmetadata',function(){dur.textContent=fmt(audio.duration);});
+ audio.addEventListener('ended',function(){nextTrack(true);});
+ audio.addEventListener('error',function(){if(idx>=0){rows[idx].dataset.fail=1;
+  rows[idx].querySelector('.jl-meta').innerHTML='<span class="fail">无法播放 · 检查文件名/格式</span>';
+  showToast('「'+PLAYLIST[idx].name+'」加载失败');}});
+
+ prev.addEventListener('click',function(){load((idx-1+PLAYLIST.length)%PLAYLIST.length);play();});
+ next.addEventListener('click',function(){nextTrack(false);});
+ function nextTrack(auto){var n=(idx+1)%PLAYLIST.length;load(n);play();}
+ pp.addEventListener('click',function(){if(idx<0){load(0);}audio.paused?play():pause();});
+ vol.addEventListener('input',function(){audio.volume=parseFloat(vol.value);});
+ audio.volume=parseFloat(vol.value);
+
+ function seekFrom(clientX){var r=prog.getBoundingClientRect();
+  var p=Math.min(Math.max((clientX-r.left)/r.width,0),1);
+  fill.style.width=p*100+'%';knob.style.left=p*100+'%';
+  cur.textContent=fmt(p*(audio.duration||0));return p;}
+ function endSeek(e){dragging=false;bar.classList.remove('drag');
+  var cx=e.changedTouches?e.changedTouches[0].clientX:e.clientX;
+  if(audio.duration)audio.currentTime=seekFrom(cx)*audio.duration;}
+ prog.addEventListener('mousedown',function(e){if(!audio.duration)return;dragging=true;bar.classList.add('drag');seekFrom(e.clientX);
+  var mv=function(ev){seekFrom(ev.clientX);},up=function(ev){endSeek(ev);document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);};
+  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);});
+ prog.addEventListener('touchstart',function(e){if(!audio.duration)return;dragging=true;bar.classList.add('drag');seekFrom(e.touches[0].clientX);},{passive:true});
+ prog.addEventListener('touchmove',function(e){if(dragging)seekFrom(e.touches[0].clientX);},{passive:true});
+ prog.addEventListener('touchend',function(e){endSeek(e);},{passive:true});
+
+ var tt=null;function showToast(msg){toast.textContent=msg;toast.classList.add('show');
+  clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},2600);}
+
+ try{
+  var li=parseInt(sessionStorage.getItem('jl_idx'),10);
+  var pos=parseFloat(sessionStorage.getItem('jl_pos'));
+  if(!isNaN(li)&&li>=0&&li<PLAYLIST.length){load(li,true);
+   audio.addEventListener('loadedmetadata',function once(){if(!isNaN(pos)&&pos>1){try{audio.currentTime=pos;}catch(e){}}audio.removeEventListener('loadedmetadata',once);});
+   showToast('已恢复上次曲目，点击播放继续');}
+ }catch(e){}
+})();
+</script>
   <!-- shared:footer -->
   <footer class="jl-footer jl-reveal">玖莉安的小站</footer>
   <!-- /shared:footer -->
